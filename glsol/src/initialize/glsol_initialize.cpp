@@ -31,6 +31,7 @@ void glsol::initialize() {
     case 8: { case_8(); break; } 
     case 9: { case_9(); break; }
     case 10: { case_10(); break; }       
+    case 11: { case_8(); break; }  // hotblob with ambient B phase
     
     default:
       {

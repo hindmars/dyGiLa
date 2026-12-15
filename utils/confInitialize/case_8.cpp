@@ -24,12 +24,17 @@ void glsol::case_8() {
     A[ALL] = sqrt(config.variance_sigma) * A[X].gaussian_random();
 
     real_t Tcp_mK = MP.Tcp_mK(config.Inip);
+    const bool ambientB = (config.initialCondition == 11);
     
     onsites(ALL) {
 
       matep::Matep MPonsites;
       if (T[X] < Tcp_mK)
 	{
+	 if (ambientB) { // bulk B phase: A = gap_B/sqrt(3) * (identity + noise)
+	   foralldir(al) { A[X].e(al,al).re += 1.; }
+	   A[X] = A[X] * (MPonsites.gap_B_td(config.Inip, T[X])/sqrt(3.));
+	 } else {        // bulk A phase (original code)
          foralldir(al) foralldir(i)
 	   {	
 	    if ((al==0) && (i==0))
@@ -39,6 +44,7 @@ void glsol::case_8() {
            } // doralldir end here
 
          A[X]=A[X] * (MPonsites.gap_A_td(config.Inip, T[X])/sqrt(2.));
+	 } // ambientB
 	 // hila::out0 << "A[x] is " << A[X].e(0,0).re << std::endl;
 	  
        } // Temeprature judgement block
@@ -62,7 +68,8 @@ void glsol::case_8() {
              // << ", MP.hbar3() is " << MP.hbar3()
 	       << std::endl;
 
-    hila::out0 << "OP field initialized according to the hotblob profile! " << std::endl;
+    hila::out0 << "OP field initialized according to the hotblob profile, ambient "
+               << (ambientB ? "B" : "A") << " phase! " << std::endl;
 
 } // case_8() call end here
 
