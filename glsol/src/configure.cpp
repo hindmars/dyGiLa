@@ -134,7 +134,8 @@ const std::vector<std::string> glsol::configure(const std::string &fname, int ar
 								      ,"Aphase_full"          //7
 	                                                              ,"hotblob"              //8
                                                                       ,"A-n-B"                //9
-								      ,"Wiman2016StripeB"});  //10
+								      ,"Wiman2016StripeB"     //10
+								      ,"hotblob_B"});         //11
                                                                        
 
     hila::out0 << "--config.initialCondition is "
